@@ -1,6 +1,5 @@
-import dayjs from 'dayjs';
-import { formatMoney } from '../../utils/money';
-import { DeliveryOption } from './DeliveryOption';
+import { CartItemDetails } from './cartItemDetails';
+import { DeliveryDate } from './DeliveryDate';
 
 export function OrderSummary({ cart, deliveryOptions }) {
     return (
@@ -13,41 +12,9 @@ export function OrderSummary({ cart, deliveryOptions }) {
                 return (
                     <div key={cartItem.productId}
                         className="cart-item-container">
-                        <div className="delivery-date">
-                            Delivery date: {dayjs()
-                                .add(selectedDeliveryOption.deliveryDays, 'days')
-                                .format('dddd, MMMM D')}
+                        <DeliveryDate selectedDeliveryOption={selectedDeliveryOption}/>
 
-                        </div>
-
-                        <div className="cart-item-details-grid">
-                            <img className="product-image"
-                                src={cartItem.product.image} />
-
-                            <div className="cart-item-details">
-                                <div className="product-name">
-                                    {cartItem.product.name};
-                                </div>
-                                <div className="product-price">
-                                    {formatMoney(cartItem.product.priceCents)}
-                                </div>
-                                <div className="product-quantity">
-                                    <span>
-                                        Quantity: <span className="quantity-label">
-                                            {cartItem.quantity}
-                                        </span>
-                                    </span>
-                                    <span className="update-quantity-link link-primary">
-                                        Update
-                                    </span>
-                                    <span className="delete-quantity-link link-primary">
-                                        Delete
-                                    </span>
-                                </div>
-                            </div>
-
-                            <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}/>
-                        </div>
+                        <CartItemDetails cartItem={cartItem} deliveryOptions={deliveryOptions}/>
                     </div>
                 );
             })}

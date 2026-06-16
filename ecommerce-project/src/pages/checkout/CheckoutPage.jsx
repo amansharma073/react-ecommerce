@@ -15,6 +15,7 @@ export function CheckoutPage({ cart }) {
 
             response = await axios.get('/api/payment-summary')
             setPaymentSummery(response.data);
+            
         };
 
         getPageData();

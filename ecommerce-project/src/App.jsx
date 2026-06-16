@@ -5,6 +5,7 @@ import { HomePage } from './pages/home/HomePage';
 import { CheckoutPage } from './pages/checkout/CheckoutPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
 import { TrackingPage } from './pages/TrackingPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import './App.css'
 function App() {
   const [cart, setCart] = useState([]);
@@ -21,7 +22,8 @@ function App() {
       <Route index element={<HomePage cart={cart} />} />
       <Route path="checkout" element={<CheckoutPage  cart={cart}/>} />
       <Route path="Orders" element={<OrdersPage cart={cart}/>} />
-      <Route path="Tracking" element={<TrackingPage />} />
+      <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart} />} />
+       <Route path="*" element={<NotFoundPage cart={cart}/>} />
     </Routes>
 
   )
