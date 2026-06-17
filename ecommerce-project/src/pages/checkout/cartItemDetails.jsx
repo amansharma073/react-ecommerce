@@ -1,6 +1,6 @@
 import { formatMoney } from '../../utils/money';
 import { DeliveryOption } from './DeliveryOption';
-export function CartItemDetails({cartItem,deliveryOptions}){
+export function CartItemDetails({cartItem,deliveryOptions,loadCart}){
     return(
         <>
         <div className="cart-item-details-grid">
@@ -29,7 +29,7 @@ export function CartItemDetails({cartItem,deliveryOptions}){
                                 </div>
                             </div>
 
-                            <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}/>
+                            <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
                         </div>
         </>
     )
