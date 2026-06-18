@@ -7,7 +7,7 @@ it('format 1999 cents as $19.99',()=>{
 });
 
 it('display 2 decimal',()=>{
-    expect(formatMoney(1090)).toBe('$10.90');
+    expect(formatMoney(-999)).toBe('-$9.99');
     expect(formatMoney(100)).toBe('$1.00');
 })
 })
